@@ -1,0 +1,82 @@
+* {
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+            font-family: 'Press Start 2P', monospace !important;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #09080a;
+            font-family: 'Press Start 2P', monospace;
+            color: #e5e5e5;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .font-display {
+            font-family: 'Press Start 2P', monospace;
+        }
+        /* Balanced pixel font scaling across Tailwind text utilities */
+        .text-\[9px\] { font-size: 7.5px !important; line-height: 1.35 !important; }
+        .text-\[10px\] { font-size: 8.5px !important; line-height: 1.4 !important; }
+        .text-\[11px\] { font-size: 9.5px !important; line-height: 1.45 !important; }
+        .text-xs { font-size: 0.68rem !important; line-height: 1.5 !important; }
+        .text-sm { font-size: 0.78rem !important; line-height: 1.5 !important; }
+        .text-base { font-size: 0.9rem !important; line-height: 1.5 !important; }
+        .text-lg { font-size: 1.05rem !important; line-height: 1.45 !important; }
+        .text-xl { font-size: 1.2rem !important; line-height: 1.4 !important; }
+        .text-2xl { font-size: 1.35rem !important; line-height: 1.35 !important; }
+        .text-4xl { font-size: 1.8rem !important; line-height: 1.25 !important; }
+        .text-5xl { font-size: 2.15rem !important; line-height: 1.2 !important; }
+        #game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* Retro CRT Scanline subtle overlay */
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 6px 100%;
+            pointer-events: none;
+        }
+        /* Damage & Heal Vignette */
+        #vignette {
+            pointer-events: none;
+            transition: box-shadow 0.15s ease-out;
+        }
+        /* Rarity Borders */
+        .rarity-common { border-color: #71717a; color: #e4e4e7; }
+        .rarity-uncommon { border-color: #22c55e; color: #86efac; }
+        .rarity-rare { border-color: #3b82f6; color: #93c5fd; }
+        .rarity-legendary { border-color: #f59e0b; color: #fcd34d; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+        .rarity-S-Tier {
+            border-color: #ec4899;
+            color: #fdf2f8;
+            background: linear-gradient(135deg, rgba(131, 24, 67, 0.45), rgba(146, 64, 14, 0.45));
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.55), inset 0 0 10px rgba(251, 191, 36, 0.35);
+            animation: stier-pulse 2.2s infinite alternate;
+        }
+        .rarity-Mythic-S {
+            border-color: #38bdf8;
+            color: #f0f9ff;
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.55), rgba(161, 98, 7, 0.55));
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.75), inset 0 0 14px rgba(253, 224, 71, 0.45);
+            animation: mythic-pulse 1.5s infinite alternate;
+        }
+        @keyframes mythic-pulse {
+            0% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.65); border-color: #38bdf8; }
+            100% { box-shadow: 0 0 30px rgba(253, 224, 71, 0.9); border-color: #fde047; }
+        }
+        @keyframes stier-pulse {
+            0% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.5); border-color: #ec4899; }
+            100% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.75); border-color: #fbbf24; }
+        }
+
+        /* Custom Scrollbar for Inventory */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #18181b; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #52525b; }
